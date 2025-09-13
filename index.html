@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Prajapati - Java Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .dark body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .chart-square-container {
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 100%;
+            position: relative;
+        }
+        .chart-square-container canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .skill-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .skill-card.hidden {
+            transform: scale(0.9);
+            opacity: 0;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-950 dark:bg-slate-950 dark:text-slate-50">
+
+    <header id="header" class="bg-white dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="p-1 border-2 border-red-500 rounded-full">
+                    <span class="text-3xl">😊</span>
+                </div>
+                <div>
+                    <span class="text-xl font-bold block leading-tight text-slate-950 dark:text-white">Rohit</span>
+                    <span class="text-xl font-bold block leading-tight text-slate-950 dark:text-white">Prajapati</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#about" class="text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">About</a>
+                <a href="#experience" class="text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Experience</a>
+                <a href="#skills" class="text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Skills</a>
+                <a href="#projects" class="text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Projects</a>
+                <a href="#achievements" class="text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Achievements</a>
+                
+                <button id="theme-toggle-desktop" class="text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition p-2 rounded-full">
+                     <!-- Sun Icon -->
+                    <svg id="sun-icon-desktop" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.394 2.56a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707zm-8.788 0l-.707.707a1 1 0 001.414 1.414l.707-.707A1 1 0 005.606 4.56zM15 10a1 1 0 110-2h1a1 1 0 110 2h-1zM4 10a1 1 0 110-2H3a1 1 0 110 2h1zM10 15a1 1 0 01-1 1v1a1 1 0 112 0v-1a1 1 0 01-1-1zm-4.394-2.56l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 00-1.414-1.414zm8.788 0l.707.707a1 1 0 00-1.414 1.414l-.707-.707a1 1 0 001.414-1.414zM10 11a1 1 0 100-2 1 1 0 000 2z"/></svg>
+                    <!-- Moon Icon -->
+                    <svg id="moon-icon-desktop" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.565A10.003 10.003 0 0110 2a8 8 0 1010 8c0-4.024-3.59-7.447-8.707-8.435z"></path></svg>
+                </button>
+            </div>
+            <a href="#contact" class="hidden md:block bg-sky-600 text-white px-5 py-2 rounded-lg hover:bg-sky-700 transition">Contact Me</a>
+            <button id="mobile-menu-button" class="md:hidden text-slate-950 dark:text-slate-50">
+                <span class="w-6 h-0.5 bg-current block my-1"></span>
+                <span class="w-6 h-0.5 bg-current block my-1"></span>
+                <span class="w-6 h-0.5 bg-current block my-1"></span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#about" class="block text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">About</a>
+            <a href="#experience" class="block text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Experience</a>
+            <a href="#skills" class="block text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Skills</a>
+            <a href="#projects" class="block text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Projects</a>
+            <a href="#achievements" class="block text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Achievements</a>
+            <a href="#contact" class="block text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">Contact</a>
+            <button id="theme-toggle-mobile" class="w-full text-left text-slate-950 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition py-2">
+                Toggle Theme
+            </button>
+            <a href="#contact" class="block bg-sky-600 text-white text-center mt-2 px-5 py-2 rounded-lg hover:bg-sky-700 transition">Contact Me</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 md:py-20">
+
+        <section id="hero" class="text-center">
+            <!-- Profile Picture Section -->
+            <div class="mx-auto mb-8 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 dark:border-sky-400 shadow-lg">
+                <img src="https://media.licdn.com/dms/image/v2/D5635AQEfOr0eXbvttg/profile-framedphoto-shrink_400_400/profile-framedphoto-shrink_400_400/0/1720732120477?e=1757952000&v=beta&t=XNlQOP7pBCSnM5SDPdbR6efmQ0ei-nPRxStDU7U2hU4" alt="Rohit Prajapati" class="object-cover w-full h-full">
+            </div>
+           <!-- <h3 class="text-4xl md:text-6xl font-extrabold text-slate-950 dark:text-white mb-4 leading-tight">Enthusiastic Java Developer</h3> -->
+
+<h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-6">Java Developer | Software QA | Problem Solver</h2>
+            <p class="text-lg md:text-xl text-slate-950/80 dark:text-slate-400 max-w-3xl mx-auto mb-8">Building scalable, efficient applications with a strong foundation in Java, DSA, and a practical background in QA Functional Testing.</p>
+            <div class="flex justify-center items-center space-x-4">
+                <a href="https://www.linkedin.com/in/rohit-prajapati-36b466202/" target="_blank" class="text-slate-950/80 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 transition">
+                    <div class="w-8 h-8 font-bold border-2 border-slate-950/80 dark:border-slate-500 rounded-full flex items-center justify-center text-lg">in</div>
+                </a>
+                <a href="https://github.com/Rohit-1709" target="_blank" class="text-slate-950/80 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 transition">
+                    <div class="w-8 h-8 font-bold border-2 border-slate-950/80 dark:border-slate-500 rounded-full flex items-center justify-center text-lg">Git</div>
+                </a>
+                 <a href="mailto:rprohit1232@gmail.com" class="text-slate-950/80 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 transition">
+                    <div class="w-8 h-8 font-bold border-2 border-slate-950/80 dark:border-slate-500 rounded-full flex items-center justify-center text-lg">@</div>
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-28">
+            <div class="text-center max-w-4xl mx-auto">
+                 <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-6">About Me</h2>
+                 <p class="text-slate-950/80 dark:text-slate-400 leading-relaxed">I am a motivated software developer with a Master of Computer Applications and a passion for creating robust, high-quality software solutions. My journey has taken me from mastering core Java and Data Structures to building RESTful APIs with Spring Boot. My recent experience as a QA Functional Testing Intern has given me a unique perspective on the entire software development lifecycle, reinforcing my commitment to writing clean, efficient, and bug-free code. I am eager to contribute my skills to a dynamic team and drive innovation in software engineering.</p>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20 md:py-28 bg-gray-50 dark:bg-slate-900 rounded-2xl">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">Professional Experience</h2>
+                <p class="text-slate-950/80 dark:text-slate-400 max-w-2xl mx-auto">My internship provided hands-on experience in ensuring software quality and robustness.</p>
+            </div>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-1 text-center p-8 bg-white dark:bg-slate-950 rounded-xl shadow-lg">
+                    <div class="text-6xl md:text-7xl font-extrabold text-sky-600 mb-2">
+                        <span id="bug-counter">0</span>
+                    </div>
+                    <p class="text-slate-950/80 dark:text-slate-400 font-medium">Critical Bugs Identified</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-500 mt-2">Across multiple web applications</p>
+                </div>
+                <div class="md:col-span-2 space-y-4">
+                    <h3 class="text-2xl font-bold text-slate-950 dark:text-slate-200">QA Functional Testing Intern</h3>
+                    <p class="text-slate-950/70 dark:text-slate-500 font-medium">alqa | May 2025 - Present</p>
+                    <ul class="list-disc list-inside text-slate-950/80 dark:text-slate-400 space-y-2">
+                        <li>Leveraged Jira for comprehensive defect tracking and reporting across three major web applications.</li>
+                        <li>Developed a comprehensive Quality Report and authored detailed test documentation, including a full Acceptance Sheet.</li>
+                        <li>Gained practical expertise in various test design techniques, test coverage strategies (Smoke, Acceptance), and the Defect Life Cycle.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="skills" class="py-20 md:py-28">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">Technical Skills</h2>
+                <p class="text-slate-950/80 dark:text-slate-400">A look at the technologies and tools I work with.</p>
+            </div>
+            <div id="skill-filters" class="flex justify-center flex-wrap gap-2 mb-8">
+                <button class="skill-filter-btn active bg-sky-600 dark:bg-sky-500 text-white px-4 py-2 rounded-full text-sm" data-filter="all">All</button>
+                <button class="skill-filter-btn bg-white dark:bg-slate-700 text-slate-950 dark:text-white px-4 py-2 rounded-full text-sm border border-slate-300 dark:border-slate-600" data-filter="language">Languages</button>
+                <button class="skill-filter-btn bg-white dark:bg-slate-700 text-slate-950 dark:text-white px-4 py-2 rounded-full text-sm border border-slate-300 dark:border-slate-600" data-filter="framework">Frameworks</button>
+                <button class="skill-filter-btn bg-white dark:bg-slate-700 text-slate-950 dark:text-white px-4 py-2 rounded-full text-sm border border-slate-300 dark:border-slate-600" data-filter="web">Web</button>
+                <button class="skill-filter-btn bg-white dark:bg-slate-700 text-slate-950 dark:text-white px-4 py-2 rounded-full text-sm border border-slate-300 dark:border-slate-600" data-filter="testing">Testing</button>
+                <button class="skill-filter-btn bg-white dark:bg-slate-700 text-slate-950 dark:text-white px-4 py-2 rounded-full text-sm border border-slate-300 dark:border-slate-600" data-filter="other">Other</button>
+            </div>
+            <div id="skill-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-5xl mx-auto">
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 md:py-28 bg-gray-50 dark:bg-slate-900 rounded-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">My Projects</h2>
+                <p class="text-slate-950/80 dark:text-slate-400">Here are a couple of projects I've built.</p>
+            </div>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-slate-950 p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold text-slate-950 dark:text-slate-200 mb-3">ATM Operation Simulation</h3>
+                    <p class="text-slate-950/80 dark:text-slate-400 mb-4">A Java-based back-end simulation of ATM operations, built using core Object-Oriented Programming principles to model real-world banking interactions securely and efficiently.</p>
+                    <a href="https://github.com/Rohit-1709/ATM-Simulation" class="text-sky-600 dark:text-sky-400 font-medium hover:underline">View on GitHub →</a>
+                </div>
+                <div class="bg-white dark:bg-slate-950 p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold text-slate-950 dark:text-slate-200 mb-3">IP Address Lookup App</h3>
+                    <p class="text-slate-950/80 dark:text-slate-400 mb-4">A web application developed with Spring Boot that retrieves and displays geographic information for a given IP address by utilizing RESTful web services and third-party APIs.</p>
+                    <a href="https://github.com/Rohit-1709/Ip_LookUp" class="text-sky-600 dark:text-sky-400 font-medium hover:underline">View on GitHub →</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-20 md:py-28">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">Achievements</h2>
+                 <p class="text-slate-950/80 dark:text-slate-400 max-w-2xl mx-auto">My dedication to continuous learning and problem-solving.</p>
+            </div>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                 <div class="text-center md:text-left">
+                     <h3 class="text-2xl font-bold text-slate-950 dark:text-slate-200 mb-4">LeetCode Problem Solving</h3>
+                     <p class="text-slate-950/80 dark:text-slate-400 mb-6">I have solved over 500 problems on LeetCode, consistently honing my skills in data structures and algorithms. The chart illustrates the breakdown of problems by difficulty, showcasing a strong focus on medium-level challenges.</p>
+                     <a href="https://leetcode.com/u/Rohit_Pra" target="_blank" class="text-sky-600 dark:text-sky-400 font-medium hover:underline inline-block">View My Profile →</a>
+                 </div>
+                 <div class="relative flex justify-center items-center w-full">
+                    <canvas id="leetcode-chart" class="w-64 h-64"></canvas>
+                    <a href="https://leetcode.com/u/Rohit_Pra" target="_blank" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 text-slate-950 dark:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" >
+                            <path d="m15.42 16.94-2.25 2.17a2.1 2.1 0 0 1-1.52.56 2.1 2.1 0 0 1-1.52-.56l-3.61-3.63a2.18 2.18 0 0 1-.58-1.55 2.07 2.07 0 0 1 .58-1.52l3.6-3.65a2.1 2.1 0 0 1 1.53-.54 2.08 2.08 0 0 1 1.52.55l2.25 2.17A1.14 1.14 0 0 0 17 9.33l-2.17-2.2a4.24 4.24 0 0 0-2-1.12l2.06-2.08a1.15 1.15 0 0 0-1.62-1.62l-8.43 8.42a4.48 4.48 0 0 0-1.24 3.2 4.57 4.57 0 0 0 1.24 3.23l3.63 3.63A4.38 4.38 0 0 0 11.66 22a4.45 4.45 0 0 0 3.2-1.25L17 18.56a1.14 1.14 0 0 0-1.61-1.62z"></path><path d="M19.34 12.84h-8.45a1.12 1.12 0 0 0 0 2.24h8.45a1.12 1.12 0 0 0 0-2.24"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="max-w-5xl mx-auto mt-16 grid md:grid-cols-2 gap-8 text-center md:text-left">
+                <!-- Java HackerRank Badge Card -->
+                <div class="bg-gray-50 dark:bg-slate-950 p-8 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                    <h3 class="text-2xl font-bold text-slate-950 dark:text-slate-200 mb-4">
+                        <a href="https://www.hackerrank.com/profile/rprohit1232" target="_blank" class="hover:underline">HackerRank Java Badge</a>
+                    </h3>
+                    <div class="mb-2">
+                        <svg class="w-20 h-20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" fill="#FFD700" stroke="#DAA520" stroke-width="2" />
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="bold" fill="#DAA520">Java</text>
+                        </svg>
+                    </div>
+                    <div class="flex space-x-1 mb-4 text-yellow-400 dark:text-yellow-300">
+                        <!-- 5 Star Icons -->
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                    </div>
+                    <p class="text-slate-950/80 dark:text-slate-400 mb-4 text-center">I've earned the Gold badge in Java from HackerRank, demonstrating my proficiency in core Java concepts, data structures, and algorithms.</p>
+                     <p class="text-sm font-medium text-yellow-800 dark:text-yellow-400 mt-auto">Gold Badge</p>
+                </div>
+                <!-- SQL HackerRank Badge Card -->
+                <div class="bg-gray-50 dark:bg-slate-950 p-8 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                    <h3 class="text-2xl font-bold text-slate-950 dark:text-slate-200 mb-4">
+                        <a href="https://www.hackerrank.com/profile/rprohit1232" target="_blank" class="hover:underline">HackerRank SQL Badge</a>
+                    </h3>
+                    <div class="mb-2">
+                        <svg class="w-20 h-20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" fill="#C0C0C0" stroke="#A9A9A9" stroke-width="2" />
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="bold" fill="#A9A9A9">SQL</text>
+                        </svg>
+                    </div>
+                    <div class="flex space-x-1 mb-4 text-gray-400 dark:text-gray-500">
+                        <!-- 4 Star Icons -->
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.077 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.077 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.077-3.292a1 1 0 00-.364-1.118L2.98 8.72a1 1 0 01.588-1.81h3.462a1 1 0 00.95-.69l1.077-3.292z"></path></svg>
+                    </div>
+                    <p class="text-slate-950/80 dark:text-slate-400 mb-4 text-center">My Silver badge in SQL from HackerRank showcases my skills in complex database queries, data manipulation, and relational database design.</p>
+                     <p class="text-sm font-medium text-gray-800 dark:text-gray-400 mt-auto">Silver Badge</p>
+                </div>
+            </div>
+             <div class="max-w-5xl mx-auto mt-16 text-center">
+                <h3 class="text-2xl font-bold text-slate-950 dark:text-slate-200 mb-4">Awards & Certifications</h3>
+                 <ul class="list-none space-y-2 text-slate-950/80 dark:text-slate-400">
+                    <li>🏆 Won <strong>BEST PERFORMER</strong> award for summer training on Java.</li>
+                    <li>📜 Certified in Java by SoloLearn and Great Learning.</li>
+                    <li>📜 Certified in Python by Kaggle.</li>
+                </ul>
+             </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="py-20 md:py-28 bg-gray-50 dark:bg-slate-900 rounded-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">Let’s connect and build something great!</h2>
+                <p class="text-slate-950/80 dark:text-slate-400 max-w-2xl mx-auto">Feel free to contact me for collaborations, questions, or just to say hello!</p>
+            </div>
+            <div class="max-w-xl mx-auto px-4">
+                <form id="contact-form" action="https://formspree.io/f/xeolpwdq" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-950 dark:text-slate-50 mb-2">Your Name</label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-950 text-slate-950 dark:text-slate-50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-950 dark:text-slate-50 mb-2">Your Email</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-950 text-slate-950 dark:text-slate-50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-slate-950 dark:text-slate-50 mb-2">Your Message</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-950 text-slate-950 dark:text-slate-50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-sky-600 text-white font-semibold py-3 rounded-lg hover:bg-sky-700 transition focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">Send Message</button>
+                </form>
+                <div id="contact-success" class="mt-6 p-4 rounded-lg bg-green-100 dark:bg-green-950 text-green-800 dark:text-green-200 text-center hidden">
+                    <p class="font-medium">Thank you for your message! I'll get back to you shortly.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-slate-950 dark:bg-black text-slate-300 dark:text-slate-500">
+        <div class="container mx-auto px-6 py-8 text-center">
+             <p>&copy; 2025 Rohit Prajapati. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            function animateCounter(element, target) {
+                let current = 0;
+                const increment = Math.ceil(target / 100);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = current;
+                }, 20);
+            }
+
+            const bugCounter = document.getElementById('bug-counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(bugCounter, 199);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(document.getElementById('experience'));
+
+            const skills = [
+                { name: 'Java', category: 'language' },
+                { name: 'Python', category: 'language' },
+                { name: 'C', category: 'language' },
+                { name: 'OOP', category: 'language' },
+                { name: 'Spring Boot', category: 'framework' },
+                { name: 'Hibernate', category: 'framework' },
+                { name: 'HTML', category: 'web' },
+                { name: 'CSS', category: 'web' },
+                { name: 'JavaScript', category: 'web' },
+                { name: 'SQL', category: 'web' },
+                { name: 'Manual Testing', category: 'testing' },
+                { name: 'Automation Testing', category: 'testing' },
+                { name: 'Jira', category: 'testing' },
+                { name: 'Postman', category: 'testing' },
+                { name: 'Selenium', category: 'testing' },
+                { name: 'API Testing', category: 'testing' },
+                { name: 'TestNG', category: 'testing' },
+                { name: 'Maven', category: 'testing' },
+                { name: 'Git', category: 'other' },
+                { name: 'DSA', category: 'other' },
+                { name: 'Cloud Computing', category: 'other' },
+                { name: 'DBMS', category: 'other' },
+            ];
+
+            const skillGrid = document.getElementById('skill-grid');
+            skills.forEach(skill => {
+                const skillEl = document.createElement('div');
+                skillEl.className = 'skill-card bg-gray-50 dark:bg-slate-950 p-4 rounded-lg text-center shadow-sm border border-slate-200 dark:border-slate-800';
+                skillEl.dataset.category = skill.category;
+                skillEl.innerHTML = `<span class="text-slate-950 dark:text-slate-50">${skill.name}</span>`;
+                skillGrid.appendChild(skillEl);
+            });
+            
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-sky-600', 'text-white', 'dark:bg-sky-500');
+                        b.classList.add('bg-white', 'text-slate-950', 'dark:bg-slate-700', 'dark:text-white');
+                    });
+                    btn.classList.add('active', 'bg-sky-600', 'text-white', 'dark:bg-sky-500');
+                    btn.classList.remove('bg-white', 'text-slate-950', 'dark:bg-slate-700', 'dark:text-white');
+
+                    const filter = btn.dataset.filter;
+                    skillCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+
+            const leetcodeChartCtx = document.getElementById('leetcode-chart').getContext('2d');
+            const leetcodeChart = new Chart(leetcodeChartCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Easy', 'Medium', 'Hard'],
+                    datasets: [{
+                        label: 'Problems Solved',
+                        data: [90, 270, 40],
+                        backgroundColor: [
+                            'rgb(34, 197, 94)',
+                            'rgb(249, 115, 22)',
+                            'rgb(239, 68, 68)'
+                        ],
+                        borderColor: '#f8fafc',
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed;
+                                    }
+                                    return label + ' problems';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const contactForm = document.getElementById('contact-form');
+            const contactSuccess = document.getElementById('contact-success');
+            
+            contactForm.addEventListener('submit', async function(event) {
+                event.preventDefault(); // Prevent default form submission
+                
+                const formData = new FormData(contactForm);
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    contactSuccess.classList.remove('hidden');
+                    contactForm.reset();
+                } else {
+                    // You could add an error message here if the submission fails
+                    console.error('Form submission failed');
+                }
+            });
+
+            // Dark/Light Mode Logic
+            const sunIconDesktop = document.getElementById('sun-icon-desktop');
+            const moonIconDesktop = document.getElementById('moon-icon-desktop');
+            const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+            const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+            
+            function enableDarkMode() {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                if (sunIconDesktop && moonIconDesktop) {
+                    sunIconDesktop.classList.remove('hidden');
+                    moonIconDesktop.classList.add('hidden');
+                }
+            }
+            
+            function disableDarkMode() {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                 if (sunIconDesktop && moonIconDesktop) {
+                    moonIconDesktop.classList.remove('hidden');
+                    sunIconDesktop.classList.add('hidden');
+                }
+            }
+            
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+
+            if (themeToggleDesktop) {
+                themeToggleDesktop.addEventListener('click', () => {
+                    if (document.documentElement.classList.contains('dark')) {
+                        disableDarkMode();
+                    } else {
+                        enableDarkMode();
+                    }
+                });
+            }
+            
+             if (themeToggleMobile) {
+                themeToggleMobile.addEventListener('click', () => {
+                    if (document.documentElement.classList.contains('dark')) {
+                        disableDarkMode();
+                    } else {
+                        enableDarkMode();
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
